@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #040914;
+    color: #f0f9ff;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Custom subtle HUD animations (compositor-only: transform & opacity) */
+@keyframes jarvis-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jarvis-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes jarvis-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.jarvis-spin-slow {
+  animation: jarvis-spin-slow 24s linear infinite;
+}
+
+.jarvis-spin-reverse {
+  animation: jarvis-spin-reverse 18s linear infinite;
+}
+
+.jarvis-breathe {
+  animation: jarvis-breathe 3.6s ease-in-out infinite;
+}
+
+.jarvis-pulse-ring {
+  animation: jarvis-pulse-ring 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-spin-slow,
+  .jarvis-spin-reverse,
+  .jarvis-breathe,
+  .jarvis-pulse-ring {
+    animation: none;
+  }
+}
+
+/* Subtle dark navy scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.38);
+}
+
+/* Safe-area bottom padding helper for Android gesture bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Custom range slider for Iron Man blue HUD */
+input[type="range"].jarvis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(56, 189, 248, 0.16);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"].jarvis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+input[type="range"].jarvis-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
